@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d11" />
+    <meta name="description" content="Selected video, campaign, website and educational work by Yaron Meir, Senior Marketing Designer." />
+    <title>Yaron Meir — Senior Marketing Designer</title>
+    <link rel="preload" as="image" href="assets/portrait/yaron.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="assets/contact-config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#work">Skip to selected work</a>
+    <header class="hero" id="top">
+      <div class="hero-top wrap">
+        <a class="wordmark" href="#top" aria-label="Yaron Meir portfolio home">YARON MEIR <span>/ PORTFOLIO</span></a>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="he" aria-pressed="false">עברית</button>
+        </div>
+      </div>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <div class="hero-copy-main">
+            <h1>Yaron Meir</h1>
+            <p class="hero-role" data-i18n="role">Senior Marketing Designer</p>
+            <p class="hero-specialty" data-i18n="specialty">Video &amp; Motion</p>
+            <div class="hero-rule"></div>
+            <p class="hero-bio" data-i18n="bio">I turn marketing briefs into campaigns, brand films and digital experiences. With 15+ years in fintech, technology and media, I shape ideas from concept through design and motion.</p>
+          </div>
+          <div class="hero-contact-block">
+            <p class="tools-label" data-i18n="contactMe">Contact me</p>
+            <div class="contact-icons" aria-label="Contact links">
+              <a class="contact-icon" href="assets/documents/Yaron_Meir_CV_HE_Styled.docx" download aria-label="Download Yaron Meir CV">
+                <span class="contact-icon-tile" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M18.668 2.667H8a2.667 2.667 0 0 0-2.666 2.666v21.334A2.667 2.667 0 0 0 8 29.333h16a2.667 2.667 0 0 0 2.668-2.666V10.667z"/><path d="M18.666 2.667v8h8M10.666 17.333h10.666M10.666 22.667h8"/></svg></span>
+                <span class="contact-label" data-i18n="cv">CV</span>
+              </a>
+              <a class="contact-icon" id="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+                <span class="contact-icon-tile" aria-hidden="true"><svg class="contact-linkedin-mark" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3.56"/><path d="M9.334 13.333v9.334m0-13.334v.014m5.334 13.32v-9.334m0 4c0-2.209 1.79-4 4-4s4 1.791 4 4v5.334"/></svg></span>
+                <span class="contact-label">LinkedIn</span>
+              </a>
+              <a class="contact-icon" id="email-link" href="mailto:" aria-label="Send email">
+                <span class="contact-icon-tile" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="2.667" y="5.333" width="26.666" height="21.334" rx="5.333"/><path d="m4 8 12 9.333L28 8"/></svg></span>
+                <span class="contact-label" data-i18n="email">Email</span>
+              </a>
+            <a class="contact-icon" id="whatsapp-link" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+              <span class="contact-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span>
+              <span class="contact-label">WhatsApp</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <img src="assets/portrait/yaron.png" alt="Portrait of Yaron Meir" fetchpriority="high" />
+        </div>
+      </div>
+      <div class="hero-bottom-line wrap" aria-hidden="true"></div>
+    </header>
+
+    <div class="category-nav-shell">
+      <nav class="category-nav" aria-label="Portfolio categories">
+        <div class="category-tabs" role="tablist" aria-label="Select a work category">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-videos" aria-selected="true" aria-controls="work-panel" data-category="videos" data-i18n="videos">Videos</button>
+          <button type="button" role="tab" id="tab-creatives" aria-selected="false" aria-controls="work-panel" data-category="creatives" data-i18n="creatives">Marketing Creatives</button>
+          <button type="button" role="tab" id="tab-websites" aria-selected="false" aria-controls="work-panel" data-category="websites" data-i18n="websites">Websites</button>
+          <button type="button" role="tab" id="tab-tutorials" aria-selected="false" aria-controls="work-panel" data-category="tutorials" data-i18n="tutorials">Tutorials &amp; Education</button>
+        </div>
+      </nav>
+    </div>
+
+    <main id="work" class="work-shell wrap">
+      <section id="work-panel" role="tabpanel" aria-labelledby="tab-videos" aria-live="polite" aria-atomic="false">
+        <article class="featured-card" id="featured-card" data-layout="video" aria-busy="false">
+          <div class="featured-card-frame" id="featured-card-frame" aria-hidden="true"></div>
+          <div class="featured-stage" id="featured-stage">
+            <div class="media-frame" id="media-frame">
+              <img id="project-poster" src="assets/frames/LSE-main.jpg" alt="" />
+              <video id="project-video" controls playsinline preload="none" hidden></video>
+              <button class="play-button" id="play-button" type="button" aria-label="Play featured video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+              <a class="site-open" id="site-open" href="https://skylabs.co.il" target="_blank" rel="noreferrer" hidden>
+                <span class="site-open-icon" aria-hidden="true">↗</span>
+                <span data-i18n="visitSite">Visit website</span>
+              </a>
+            </div>
+            <div class="website-preview" id="website-preview" role="img" tabindex="0" aria-label="Desktop and mobile website previews; hover, focus or tap to preview scrolling" hidden>
+              <div class="website-desktop" aria-hidden="true">
+                <div class="browser-bar"><span></span><span></span><span></span><b id="website-domain">skylabs.co.il</b></div>
+                <div class="website-screen">
+                  <div class="website-screen-mock" id="website-desktop-mock" aria-hidden="true">
+                    <div class="website-site-nav"><b id="website-brand">SkyLabs</b><span class="website-nav-lines"><i></i><i></i><i></i></span></div>
+                    <div class="website-desktop-body">
+                      <div class="website-desktop-hero">
+                        <div class="website-lines"><i></i><i></i><i></i><b>DESKTOP VIEW</b></div>
+                        <div class="website-hero-art"><span></span><i></i><i></i></div>
+                      </div>
+                      <div class="website-desktop-sections"><span></span><span></span><span></span></div>
+                      <div class="website-desktop-copy"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <img class="website-screenshot website-screenshot--desktop" id="website-desktop-image" alt="" hidden />
+                </div>
+              </div>
+              <div class="website-phone" aria-hidden="true">
+                <div class="website-phone-screen">
+                  <span class="website-phone-notch"></span>
+                  <div class="website-screen-mock website-screen-mock--mobile" id="website-mobile-mock" aria-hidden="true">
+                    <div class="website-mobile-nav"><b id="website-mobile-brand">SkyLabs</b><i></i></div>
+                    <div class="website-mobile-hero"><span></span><i></i><i></i></div>
+                    <div class="website-mobile-sections"><span></span><span></span></div>
+                    <div class="website-mobile-copy"><i></i><i></i><i></i></div>
+                  </div>
+                  <img class="website-screenshot website-screenshot--mobile" id="website-mobile-image" alt="" hidden />
+                </div>
+              </div>
+            </div>
+            <div class="creative-frame" id="creative-frame" hidden>
+              <img id="creative-image" src="" alt="" />
+            </div>
+          </div>
+
+          <div class="featured-copy" id="featured-copy">
+            <div class="copy-main">
+              <h2 id="project-title">iFOREX — <span class="title-hook">Extended</span> Company Profile</h2>
+              <p id="project-description"></p>
+              <a class="text-link" id="project-link" href="#" target="_blank" rel="noreferrer" hidden></a>
+            </div>
+            <div class="tools-block" id="tools-block">
+              <p class="tools-label" data-i18n="toolsUsed">Tools used</p>
+              <div class="project-tools" id="project-tools" aria-label="Software used"></div>
+            </div>
+            <a class="website-action" id="website-action" href="https://skylabs.co.il" target="_blank" rel="noreferrer" hidden>
+              <span data-i18n="visitSite">Visit website</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </article>
+
+        <section class="gallery-section" aria-labelledby="gallery-title">
+          <h2 id="gallery-title" data-i18n="moreVideos">More videos</h2>
+          <div class="gallery-carousel" id="gallery-pager" role="group" aria-label="Gallery navigation">
+            <button class="gallery-nav gallery-nav--previous" id="gallery-previous" type="button" aria-label="Previous projects" aria-controls="gallery-grid" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+            </button>
+            <div class="gallery-grid" id="gallery-grid" tabindex="0" aria-label="Project gallery"></div>
+            <button class="gallery-nav gallery-nav--next" id="gallery-next" type="button" aria-label="Next projects" aria-controls="gallery-grid" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-inner wrap">
+        <h2 data-i18n="footerTitle">Let’s make<br />something move.</h2>
+        <a class="footer-contact" id="footer-contact" href="mailto:" aria-label="Contact Yaron Meir by email">
+          <span class="footer-contact-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.25" y="5" width="17.5" height="14" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span>
+          <span class="footer-contact-label" data-i18n="email">Email</span>
+        </a>
+        <div class="software-rail" role="group" tabindex="0" aria-label="Software and creative tools">
+          <div class="software-track">
+            <div class="software-set">
+              <a class="software-item" href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Photoshop — official website"><img src="assets/icons/footer-photoshop.png" alt="" /><span class="software-label">Adobe Photoshop</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Illustrator — official website"><img src="assets/icons/footer-illustrator.png" alt="" /><span class="software-label">Adobe Illustrator</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/after_effects.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe After Effects — official website"><img src="assets/icons/footer-after-effects.png" alt="" /><span class="software-label">Adobe After Effects</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/premiere_pro.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Premiere Pro — official website"><img src="assets/icons/footer-premiere-pro.png" alt="" /><span class="software-label">Adobe Premiere Pro</span></a>
+              <a class="software-item" href="https://www.techsmith.com/camtasia.html" target="_blank" rel="noopener noreferrer" aria-label="TechSmith Camtasia — official website"><img src="assets/icons/footer-camtasia.png" alt="" /><span class="software-label">TechSmith Camtasia</span></a>
+              <a class="software-item" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer" aria-label="ElevenLabs — official website"><img src="assets/icons/footer-elevenlabs.png" alt="" /><span class="software-label">ElevenLabs</span></a>
+              <a class="software-item" href="https://revoicer.com/" target="_blank" rel="noopener noreferrer" aria-label="Revoicer — official website"><img src="assets/icons/footer-revoicer.png" alt="" /><span class="software-label">Revoicer</span></a>
+              <a class="software-item" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer" aria-label="Midjourney — official website"><img src="assets/icons/footer-midjourney.png" alt="" /><span class="software-label">Midjourney</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly — official website"><img src="assets/icons/footer-firefly.png" alt="" /><span class="software-label">Adobe Firefly</span></a>
+              <a class="software-item" href="https://www.heygen.com/" target="_blank" rel="noopener noreferrer" aria-label="HeyGen — official website"><img src="assets/icons/footer-heygen.png" alt="" /><span class="software-label">HeyGen</span></a>
+              <a class="software-item" href="https://www.wix.com/" target="_blank" rel="noopener noreferrer" aria-label="Wix.com — official website"><img src="assets/icons/footer-wix.png" alt="" /><span class="software-label">Wix.com</span></a>
+              <a class="software-item" href="https://wordpress.org/" target="_blank" rel="noopener noreferrer" aria-label="WordPress — official website"><img src="assets/icons/footer-wordpress.png" alt="" /><span class="software-label">WordPress</span></a>
+            </div>
+            <div class="software-set" aria-hidden="true">
+              <a class="software-item" href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-photoshop.png" alt="" /><span class="software-label">Adobe Photoshop</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-illustrator.png" alt="" /><span class="software-label">Adobe Illustrator</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/after_effects.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-after-effects.png" alt="" /><span class="software-label">Adobe After Effects</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/premiere_pro.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-premiere-pro.png" alt="" /><span class="software-label">Adobe Premiere Pro</span></a>
+              <a class="software-item" href="https://www.techsmith.com/camtasia.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-camtasia.png" alt="" /><span class="software-label">TechSmith Camtasia</span></a>
+              <a class="software-item" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-elevenlabs.png" alt="" /><span class="software-label">ElevenLabs</span></a>
+              <a class="software-item" href="https://revoicer.com/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-revoicer.png" alt="" /><span class="software-label">Revoicer</span></a>
+              <a class="software-item" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-midjourney.png" alt="" /><span class="software-label">Midjourney</span></a>
+              <a class="software-item" href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-firefly.png" alt="" /><span class="software-label">Adobe Firefly</span></a>
+              <a class="software-item" href="https://www.heygen.com/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-heygen.png" alt="" /><span class="software-label">HeyGen</span></a>
+              <a class="software-item" href="https://www.wix.com/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-wix.png" alt="" /><span class="software-label">Wix.com</span></a>
+              <a class="software-item" href="https://wordpress.org/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/icons/footer-wordpress.png" alt="" /><span class="software-label">WordPress</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
