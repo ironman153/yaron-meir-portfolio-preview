@@ -1,9 +1,8 @@
-# Portfolio preview package
+# Yaron Meir — Portfolio Preview
 
-A lightweight static copy prepared for phone and desktop preview.
+A lightweight static preview of Yaron's portfolio, prepared for desktop and mobile.
 
-- Open index.html with a local web server or publish this folder with a static host.
-- Video files are intentionally omitted; video projects use their existing poster/thumbnail images only.
-- The original working site remains in portfolio-site.
-- This folder is not published to GitHub. Before publishing, check the public visibility of contact details and downloadable files.
-
+- Public preview: https://ironman153.github.io/yaron-meir-portfolio-preview/
+- Video files are omitted from this public repository; project thumbnails remain available.
+- The full local working copy with original video playback is kept separately.
+- Contact links are configured in `assets/contact-config.js`.

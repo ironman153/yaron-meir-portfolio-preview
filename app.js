@@ -20,63 +20,70 @@ const videos = [
     id: "lse",
     title: "iFOREX — Extended Company Profile",
     titleHe: "iFOREX — פרופיל חברה מורחב",
-    description: "An extended profile introducing iFOREX through visual direction, graphics, editing and motion. Working with the scriptwriter, I shaped the story around its key milestones, then carried it from concept to final delivery.",
+    description: "An extended profile film introducing iFOREX and the milestones that shaped the company. I worked with the scriptwriter to build the story, then carried it from concept through visual direction, graphics, editing and motion to final delivery.",
     descriptionHe: "סרט תדמית מורחב המציג את iFOREX באמצעות שפה חזותית, גרפיקה, עריכה ומושן. בעבודה עם התסריטאית בניתי את הסיפור סביב אבני הדרך המרכזיות של החברה, מהקונספט ועד למסירה הסופית.",
     poster: `${ASSET}frames/LSE-main.jpg`,
+    video: `${ASSET}videos/LSE-IPO_Video.mp4`,
     tools: ["Ps", "Ai", "Ae", "Pr", "ElevenLabs"],
   },
   {
     id: "30years",
     title: "30 Years of iFOREX",
     titleHe: "30 שנה ל־iFOREX",
-    description: "A short brand film celebrating 30 years of iFOREX.",
-    descriptionHe: "סרטון מותג קצר לציון 30 שנה ל־iFOREX.",
+    description: "Created to celebrate 30 years of iFOREX, this brand film follows the company’s evolution over time. I shaped the visual direction, then used editing and motion to connect the story into a concise celebration of the brand.",
+    descriptionHe: "עיצבתי את השפה החזותית, ערכתי והוספתי מושן לסרט מותג קצר לציון 30 שנה ל־iFOREX.",
     poster: `${ASSET}frames/30yearsShort_br1_eng.jpg`,
+    video: `${ASSET}videos/30yearsShort_br1_eng.mp4`,
     tools: ["Ps", "Ae", "ElevenLabs", "Fi"],
   },
   {
     id: "samurai",
     title: "7 Samurai",
     titleHe: "7 Samurai",
-    description: "A promotional film for the 7 Samurai project.",
-    descriptionHe: "סרטון קידום לפרויקט 7 Samurai.",
+    description: "Part of a broader campaign inspired by Japanese order and precision, the film tells a story about bringing discipline to the way we work to achieve strong results. I developed the visual direction and edited the piece to carry that idea through the campaign.",
+    descriptionHe: "פיתחתי את הכיוון החזותי וערכתי סרט קידום לפרויקט 7 Samurai.",
     poster: `${ASSET}frames/7Samurai_TLJ_br1_eng.jpg`,
+    video: `${ASSET}videos/7Samurai_TLJ_br1_eng.mp4`,
     tools: ["Ae", "Pr", "Revoicer"],
   },
   {
     id: "iforex-app",
     title: "iFOREX App",
     titleHe: "אפליקציית iFOREX",
-    description: "An App Store video introducing the iFOREX app.",
-    descriptionHe: "סרטון App Store המציג את אפליקציית iFOREX.",
+    description: "This App Store video makes the iFOREX app feel simple to use, moving quickly through its main features while keeping the walkthrough detailed. I designed the visual approach, edited the sequence and added motion to keep each transition clear.",
+    descriptionHe: "עיצבתי, ערכתי והוספתי מושן לסרטון App Store המציג את אפליקציית iFOREX.",
     poster: `${ASSET}frames/AppStoreVideo2025_br1_eng.jpg`,
+    video: `${ASSET}videos/AppStoreVideo2025_br1_eng.mp4`,
     tools: ["Ps", "Ai", "Ae", "Camtasia"],
   },
   {
     id: "ferencvaros",
     title: "Ferencváros",
     titleHe: "Ferencváros",
-    description: "A video project created for Ferencváros.",
-    descriptionHe: "פרויקט וידאו שנוצר עבור Ferencváros.",
+    description: "This promotional film presents Ferencváros through a focused visual story. I edited the footage and created the supporting graphics and motion design, bringing the different elements together in a consistent sequence.",
+    descriptionHe: "ערכתי סרטון קידום ל־Ferencváros ויצרתי עבורו גרפיקה ומושן.",
     poster: `${ASSET}frames/Ferencvaroc_Site_NoDisc.jpg`,
+    video: `${ASSET}videos/Ferencvaroc_Site_NoDisc.mp4`,
     tools: ["Ps", "Ai", "Ae", "Pr"],
   },
   {
     id: "chartiq",
     title: "ChartIQ",
     titleHe: "ChartIQ",
-    description: "A product video for ChartIQ.",
-    descriptionHe: "סרטון מוצר עבור ChartIQ.",
+    description: "This product video introduces the ChartIQ interface through a guided screen walkthrough. I shaped the edit around the interface demonstrations so viewers can follow the product experience clearly.",
+    descriptionHe: "ערכתי סרטון מוצר שמציג לצופים את הממשק של ChartIQ באופן ברור ומדורג.",
     poster: `${ASSET}frames/ChartIQ_br1_eng.jpg`,
+    video: `${ASSET}videos/ChartIQ_br1_eng.mp4`,
     tools: ["Ae", "Camtasia", "ElevenLabs"],
   },
   {
     id: "japanese-production",
     title: "Japanese Production",
     titleHe: "Japanese Production",
-    description: "A behind-the-scenes look at a Japanese production.",
-    descriptionHe: "הצצה אל מאחורי הקלעים של הפקה יפנית.",
+    description: "This behind-the-scenes film offers a look into a Japanese production and the work taking place around it. I edited the footage to bring the production moments together into a clear, continuous view of the process.",
+    descriptionHe: "ערכתי סרט מאחורי הקלעים שמעניק הצצה להפקה יפנית.",
     poster: `${ASSET}frames/JapaneseProduction_br1_eng.jpg`,
+    video: `${ASSET}videos/JapaneseProduction_br1_eng.mp4`,
     tools: ["Ps", "Ae", "Pr", "Revoicer"],
   },
 ];
@@ -96,8 +103,8 @@ const creatives = [
     id: "nextgold",
     title: "Next Gold",
     titleHe: "Next Gold",
-    description: "A campaign creative adapted for desktop and mobile, with a consistent visual direction across both formats.",
-    descriptionHe: "קריאייטיב קמפיין המותאם לדסקטופ ולמובייל, עם שפה חזותית אחידה בשני הפורמטים.",
+    description: "The Next Gold campaign invites traders to open a gold account, pairing gold imagery and platform screens with a clear offer. I set the visual direction and designed the desktop and mobile banners, adapting the layout while keeping the campaign consistent across both formats.",
+    descriptionHe: "קבעתי את הכיוון החזותי ועיצבתי את באנרי הקמפיין של Next Gold לדסקטופ ולמובייל, תוך שמירה על שפה אחידה בשני הפורמטים.",
     desktopPreview: `${ASSET}projects/NextGold_br1_desktop_mas.jpg`,
     mobilePreview: `${ASSET}projects/NextGold_br1_mobile_mas.jpg`,
     tools: ["Ps", "Ai", "Midjourney", "Fi"],
@@ -106,28 +113,18 @@ const creatives = [
     id: "teach-you",
     title: "Teach You",
     titleHe: "Teach You",
-    description: "A campaign creative for Teach You.",
-    descriptionHe: "קריאייטיב קמפיין עבור Teach You.",
+    description: "The Teach You banner promotes a 12-video course that lets viewers learn trading at their own pace. I shaped the visual direction and designed the layout around the course benefit, the learning scene and the call to action.",
+    descriptionHe: "פיתחתי את הכיוון החזותי ועיצבתי את באנר הקמפיין של Teach You, תוך בניית הפריסה סביב המסר המרכזי.",
     image: `${ASSET}projects/TeachYou_br1_300x250_mas.jpg`,
     galleryImage: `${ASSET}projects/gallery-teach-you.png`,
     tools: ["Ps", "Fi"],
   },
   {
-    id: "silverrush",
-    title: "Silver Rush",
-    titleHe: "Silver Rush",
-    description: "A campaign creative adapted for desktop and mobile, with a consistent visual direction across both formats.",
-    descriptionHe: "קריאייטיב קמפיין המותאם לדסקטופ ולמובייל, עם שפה חזותית אחידה בשני הפורמטים.",
-    desktopPreview: `${ASSET}projects/SilverRush_br1_desktop_mas.jpg`,
-    mobilePreview: `${ASSET}projects/SilverRush_br1_mobile_mas.jpg`,
-    tools: ["Ps", "Ai", "Midjourney"],
-  },
-  {
     id: "aim-profits",
     title: "Aim for Profits",
     titleHe: "Aim for Profits",
-    description: "A campaign creative for Aim for Profits.",
-    descriptionHe: "קריאייטיב קמפיין עבור Aim for Profits.",
+    description: "The Aim for Profits banner promotes a free guide to smart trading tactics. I developed the visual direction and built the layout around the guide, using market imagery to support the message and make the offer easy to spot.",
+    descriptionHe: "פיתחתי את הכיוון החזותי ועיצבתי את באנר Aim for Profits, תוך שימוש בדימויי שוק לתמיכה במסר הקמפיין.",
     image: `${ASSET}projects/AimForProfits_br1_300x250_mas.jpg`,
     galleryImage: `${ASSET}projects/gallery-aim-profits.png`,
     tools: ["Ps", "Fi"],
@@ -136,10 +133,20 @@ const creatives = [
     id: "save-invest",
     title: "Save & Invest",
     titleHe: "Save & Invest",
-    description: "A campaign creative for Save & Invest.",
-    descriptionHe: "קריאייטיב קמפיין עבור Save & Invest.",
+    description: "The Save & Invest creative contrasts two approaches to the same money: saving and investing. I developed the visual direction and designed the banner around that comparison, leading from the headline to the free-learning call to action.",
+    descriptionHe: "פיתחתי את הכיוון החזותי ועיצבתי את באנר Save & Invest, בשילוב מסר הקמפיין עם דימויים פיננסיים.",
     image: `${ASSET}projects/PDF-SaveInvest_300x250_mas.jpg`,
     tools: ["Ps", "Fi"],
+  },
+  {
+    id: "silverrush",
+    title: "Silver Rush",
+    titleHe: "Silver Rush",
+    description: "The Silver Rush campaign promotes silver trading through a dedicated platform and a clear account offer. I set the visual direction and designed the desktop and mobile banners, balancing silver imagery, platform screens and campaign messaging across both formats.",
+    descriptionHe: "קבעתי את הכיוון החזותי ועיצבתי את באנרי הקמפיין של Silver Rush לדסקטופ ולמובייל, תוך שמירה על שפה אחידה בשני הפורמטים.",
+    desktopPreview: `${ASSET}projects/SilverRush_br1_desktop_mas.jpg`,
+    mobilePreview: `${ASSET}projects/SilverRush_br1_mobile_mas.jpg`,
+    tools: ["Ps", "Ai", "Midjourney"],
   },
 ];
 
@@ -148,7 +155,7 @@ const websites = [
     id: "skylabs",
     title: "SkyLabs",
     titleHe: "SkyLabs",
-    description: "A responsive company website for an iFOREX group company, designed and built from the ground up in Wix. My work covered UX/UI, the jobs system, CV file management, and desktop and mobile QA.",
+    description: "I designed and built the responsive SkyLabs website in Wix for an iFOREX group company. My work covered UX/UI, the jobs system and CV file management, followed by quality checks across desktop and mobile.",
     descriptionHe: "אתר רספונסיבי לחברה בקבוצת iFOREX, שתוכנן ונבנה מאפס ב־Wix. העבודה כללה UX/UI, מערכת משרות, ניהול קובצי קורות חיים ובדיקות בדסקטופ ובמובייל.",
     tools: ["Ps", "Ai", "Pr", "Fi", "Wi"],
     desktopPreview: `${ASSET}websites/skylabs-desktop.jpg`,
@@ -160,8 +167,8 @@ const websites = [
     id: "iforfintech",
     title: "iForFintech",
     titleHe: "iForFintech",
-    description: "A company website with broader human-resources information.",
-    descriptionHe: "אתר חברה עם מידע נרחב בתחום משאבי האנוש.",
+    description: "As part of the design team, I built and continuously maintained the iForFintech website in Wix. I created focused site experiences for recruiters and applicants, with dedicated areas for each audience.",
+    descriptionHe: "כחלק מצוות העיצוב, בניתי ותפעלתי באופן שוטף את אתר iForFintech ב־Wix, ויצרתי בו חוויות ממוקדות למגייסים ולנרשמים.",
     tools: ["Ps", "Ai", "Pr", "Fi", "Wi"],
     desktopPreview: `${ASSET}websites/iforfintech-desktop.jpg`,
     mobilePreview: `${ASSET}websites/iforfintech-mobile.jpg`,
@@ -178,6 +185,7 @@ const tutorials = [
     description: "An explainer introducing trade signals, the timeframes they cover and where to find them on the platform.",
     descriptionHe: "סרטון הסבר על Trade Signals, טווחי הזמן שלהם ואיפה למצוא אותם בפלטפורמה.",
     poster: `${ASSET}tutorials/trade-signals.jpg`,
+    video: `${ASSET}videos/TradingSignals_eng_new.mp4`,
     tools: ["Ai", "Ae", "ElevenLabs", "Revoicer", "Midjourney"],
   },
   {
@@ -187,6 +195,7 @@ const tutorials = [
     description: "A short walkthrough of setting up an account and getting started on the platform.",
     descriptionHe: "הדרכה קצרה לפתיחת חשבון ולהתחלת העבודה בפלטפורמה.",
     poster: `${ASSET}tutorials/setup-account.jpg`,
+    video: `${ASSET}videos/SetupAccount_eng.mp4`,
     tools: ["Ps", "Ai", "Ae", "Revoicer"],
   },
   {
@@ -196,6 +205,7 @@ const tutorials = [
     description: "A short explainer about Market Buzz and Pulse.",
     descriptionHe: "סרטון הסבר קצר על Market Buzz ו־Pulse.",
     poster: `${ASSET}tutorials/powerful-tools.jpg`,
+    video: `${ASSET}videos/AccessPower_br3_eng.mp4`,
     tools: ["Ai", "Ae", "Pr"],
   },
   {
@@ -205,6 +215,7 @@ const tutorials = [
     description: "An educational video from the iFOREX library.",
     descriptionHe: "סרטון הדרכה מתוך ספריית iFOREX.",
     poster: `${ASSET}tutorials/use-these-funds.jpg`,
+    video: `${ASSET}videos/UseTheseFunds_br1_eng.mp4`,
     tools: ["Ps", "Ai", "Ae", "Pr"],
   },
   {
@@ -214,6 +225,7 @@ const tutorials = [
     description: "A short educational video about notifications.",
     descriptionHe: "סרטון הדרכה קצר על התראות.",
     poster: `${ASSET}tutorials/get-notified.jpg`,
+    video: `${ASSET}videos/GetNotified_br1_eng.mp4`,
     tools: ["Ps", "Ai", "Ae"],
   },
 ];
@@ -432,7 +444,7 @@ function renderVideoStage(item) {
   elements.poster.alt = `${labelFor(item, "title")} video still`;
   elements.poster.hidden = false;
   elements.video.hidden = true;
-  elements.play.hidden = !item.video;
+  elements.play.hidden = false;
   elements.play.setAttribute("aria-label", state.language === "he" ? `הפעלת ${labelFor(item, "title")}` : `Play ${labelFor(item, "title")}`);
   elements.mediaFrame.classList.remove("is-playing");
   elements.siteOpen.hidden = true;
@@ -442,12 +454,10 @@ function renderCreativeStage(item) {
   if (item.desktopPreview && item.mobilePreview) {
     elements.card.dataset.layout = "website";
     renderWebsiteStage(item);
-    elements.card.classList.add("is-responsive-creative");
     elements.websitePreview.classList.add("is-static-preview");
     elements.websiteAction.hidden = true;
     return;
   }
-  elements.card.classList.remove("is-responsive-creative");
   elements.card.dataset.layout = "creative";
   elements.mediaFrame.hidden = true;
   elements.creativeFrame.hidden = false;
@@ -460,7 +470,6 @@ function renderCreativeStage(item) {
 }
 
 function renderWebsiteStage(item) {
-  elements.card.classList.remove("is-responsive-creative");
   elements.mediaFrame.hidden = true;
   elements.creativeFrame.hidden = true;
   elements.websitePreview.hidden = false;
@@ -604,7 +613,6 @@ function renderContent() {
   const category = currentCategory();
   clearVideo();
   elements.card.dataset.layout = category.layout;
-  elements.card.classList.remove("is-responsive-creative");
   elements.card.setAttribute("aria-busy", "false");
   elements.panel.setAttribute("aria-labelledby", `tab-${state.category}`);
   renderProjectTitle(item);
@@ -928,4 +936,3 @@ if (window.portfolioContacts?.whatsapp) {
 
 renderContent();
 syncCompactNavigation();
-

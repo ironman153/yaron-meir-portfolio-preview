@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+assets/videos/
+.DS_Store
+Thumbs.db
+Desktop.ini
