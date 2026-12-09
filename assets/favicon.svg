@@ -1,29 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
-  <defs>
-    <style>
-      .cls-1{fill:none}
-      .cls-2{fill:url(#linear-gradient-1)}
-      .cls-3{fill:#e6e6e6}
-      .cls-4{fill:#245bff}
-    </style>
-    <linearGradient id="linear-gradient-1" x1="394.154" y1="6.877" x2="-10.968" y2="412" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2f3395"/>
-      <stop offset="1" stop-color="#000000"/>
-    </linearGradient>
-  </defs>
-  <title>Untitled-1</title>
-  <g id="Layer_1" data-name="Layer 1">
-    <rect id="frame-clip-1826f9ed-178a-805e-8009-11e4d1facf0c-render-1" x="0" y="0" width="400" height="400" class="cls-1"/>
-    <g id="shape-1826f9ed-178a-805e-8009-11e4d95e6e86">
-      <g id="fills-1826f9ed-178a-805e-8009-11e4d95e6e86" class="fills">
-        <path d="M0 335 L0 65 C0 29.102 29.101 0 65 0 L335 0 C370.898 0 400 29.102 400 65 L400 335 C400 370.899 370.898 400 335 400 L65 400 C29.101 400 0 370.899 0 335 Z" class="cls-2"/>
-      </g>
-    </g>
-    <g>
-      <rect x="75.665" y="58.282" width="57.006" height="265.552" class="cls-3"/>
-      <rect x="267.694" y="58.282" width="56.641" height="265.552" class="cls-3"/>
-      <path d="M176.156 323.834 L176.156 220.999 L75.665 58.282 L132.671 58.282 C154.35 95.646 184.796 140.871 200.822 181.256 C217.227 140.292 245.969 96.444 267.694 58.282 L324.335 58.282 L224.94 220.999 L224.94 323.834 Z" class="cls-4"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#245bff"/>
+  <path d="M13 14h10l9 13 9-13h10L36 35v15h-8V35z" fill="#f4f6fa"/>
 </svg>
