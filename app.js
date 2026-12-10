@@ -339,7 +339,7 @@ function measureTabText(tab) {
 function updateTabIndicator(animate = false, tabs = elements.tabs) {
   const selected = tabs.querySelector('[role="tab"][aria-selected="true"]');
   if (!selected) return;
-  if (animate && window.matchMedia("(max-width: 760px)").matches && tabs.scrollWidth > tabs.clientWidth) {
+  if (animate && window.matchMedia("(max-width: 960px)").matches && tabs.scrollWidth > tabs.clientWidth) {
     const nextScrollLeft = selected.offsetLeft - (tabs.clientWidth - selected.offsetWidth) / 2;
     tabs.scrollTo({
       left: Math.max(0, nextScrollLeft),
@@ -349,10 +349,10 @@ function updateTabIndicator(animate = false, tabs = elements.tabs) {
   window.clearTimeout(indicatorSlideTimers.get(tabs));
   tabs.classList.toggle("is-indicator-sliding", animate);
   const indicatorLeft = Number.parseFloat(getComputedStyle(tabs).getPropertyValue("--indicator-left")) || 0;
-  const desktopTabs = window.matchMedia("(min-width: 761px)").matches;
-  const firstMobileTab = window.matchMedia("(max-width: 760px)").matches
+  const desktopTabs = window.matchMedia("(min-width: 961px)").matches;
+  const firstMobileTab = window.matchMedia("(max-width: 960px)").matches
     && selected === tabs.querySelector('[role="tab"]');
-  const lastMobileTab = window.matchMedia("(max-width: 760px)").matches
+  const lastMobileTab = window.matchMedia("(max-width: 960px)").matches
     && selected === tabs.querySelector('[role="tab"]:last-of-type');
   if (desktopTabs) {
     tabs.querySelectorAll('[role="tab"]').forEach((tab) => {
@@ -510,6 +510,44 @@ function updateWebsiteCaptureScroll() {
   measure(elements.websiteMobileImage, elements.websiteMobileScreen, 12);
 }
 
+let websitePhoneFitFrame = 0;
+function fitMobileWebsitePhone() {
+  const phone = elements.websitePreview.querySelector(".website-phone");
+  if (!phone) return;
+
+  if (window.matchMedia("(min-width: 961px)").matches || elements.card.dataset.layout !== "website" || elements.websitePreview.hidden) {
+    phone.style.removeProperty("top");
+    phone.style.removeProperty("transform");
+    phone.style.removeProperty("transform-origin");
+    return;
+  }
+
+  phone.style.removeProperty("top");
+  phone.style.removeProperty("transform");
+  phone.style.removeProperty("transform-origin");
+
+  const previewRect = elements.websitePreview.getBoundingClientRect();
+  const phoneRect = phone.getBoundingClientRect();
+  const titleHook = elements.title.querySelector(".title-hook");
+  if (!previewRect.height || !phoneRect.height || !titleHook) return;
+
+  const hookRect = titleHook.getBoundingClientRect();
+  const underline = getComputedStyle(titleHook, "::after");
+  const underlineHeight = Number.parseFloat(underline.height) || 5;
+  const underlineBottom = hookRect.bottom - (Number.parseFloat(underline.bottom) || 0);
+  const underlineCenter = underlineBottom - underlineHeight / 2;
+  const scale = Math.max(.7, Math.min(1, (underlineCenter - phoneRect.top) / phoneRect.height));
+
+  phone.style.top = `${phoneRect.top - previewRect.top}px`;
+  phone.style.transformOrigin = state.language === "he" ? "top left" : "top right";
+  phone.style.transform = `scale(${scale})`;
+}
+
+function scheduleMobileWebsitePhoneFit() {
+  cancelAnimationFrame(websitePhoneFitFrame);
+  websitePhoneFitFrame = requestAnimationFrame(fitMobileWebsitePhone);
+}
+
 function renderGallery() {
   const category = currentCategory();
   const previousScrollLeft = elements.gallery.scrollLeft;
@@ -523,7 +561,6 @@ function renderGallery() {
   elements.galleryPager.setAttribute("aria-label", copy[state.language].galleryNavigation);
   elements.galleryPager.dataset.layout = category.galleryLayout;
   elements.gallery.replaceChildren();
-  elements.gallery.scrollLeft = keepPosition ? previousScrollLeft : 0;
   items.forEach((item) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -563,8 +600,13 @@ function renderGallery() {
     button.addEventListener("click", () => selectItem(item.id, { focusTitle: true }));
     elements.gallery.append(button);
   });
+  const restoredScrollLeft = keepPosition ? previousScrollLeft : 0;
+  elements.gallery.scrollLeft = restoredScrollLeft;
   updateGalleryPager();
-  requestAnimationFrame(updateGalleryPager);
+  requestAnimationFrame(() => {
+    elements.gallery.scrollLeft = restoredScrollLeft;
+    updateGalleryPager();
+  });
 }
 
 function updateGalleryPager() {
@@ -583,6 +625,9 @@ function updateGalleryPager() {
   const clipsLeft = overflowing && elements.gallery.scrollLeft > 1;
   const clipsRight = overflowing && elements.gallery.scrollLeft < maxScroll - 1;
   const galleryRect = elements.gallery.getBoundingClientRect();
+  const carouselRect = elements.galleryPager.getBoundingClientRect();
+  elements.galleryPager.style.setProperty("--gallery-grid-edge-left", `${galleryRect.left - carouselRect.left - 2}px`);
+  elements.galleryPager.style.setProperty("--gallery-grid-edge-right", `${carouselRect.right - galleryRect.right - 2}px`);
   const thumbnails = [...elements.gallery.querySelectorAll(".gallery-thumb")];
   const clipsImageLeft = thumbnails.some((thumbnail) => {
     const rect = thumbnail.getBoundingClientRect();
@@ -634,6 +679,7 @@ function renderContent() {
     tab.setAttribute("aria-selected", String(tab.dataset.category === state.category));
   });
   updateTabIndicator(true);
+  scheduleMobileWebsitePhoneFit();
 }
 
 let activeFrameOnlyTransition = null;
@@ -783,6 +829,12 @@ window.addEventListener("resize", updateGalleryPager, { passive: true });
 elements.websiteDesktopImage.addEventListener("load", updateWebsiteCaptureScroll);
 elements.websiteMobileImage.addEventListener("load", updateWebsiteCaptureScroll);
 window.addEventListener("resize", updateWebsiteCaptureScroll, { passive: true });
+window.addEventListener("resize", scheduleMobileWebsitePhoneFit, { passive: true });
+if ("ResizeObserver" in window) {
+  const websitePhoneFitObserver = new ResizeObserver(scheduleMobileWebsitePhoneFit);
+  websitePhoneFitObserver.observe(elements.websitePreview);
+  websitePhoneFitObserver.observe(elements.title);
+}
 elements.websitePreview.addEventListener("click", (event) => {
   if (elements.websitePreview.classList.contains("is-static-preview") || !window.matchMedia("(hover: none)").matches) return;
   const device = event.target.closest(".website-desktop, .website-phone");
@@ -793,7 +845,7 @@ const navShell = document.querySelector(".category-nav-shell");
 const categoryNav = document.querySelector(".category-nav");
 let scrollTicking = false;
 function syncCompactNavigation() {
-  const smallViewport = window.matchMedia("(max-width: 760px)").matches;
+  const smallViewport = window.matchMedia("(max-width: 960px)").matches;
   const shouldCompact = !smallViewport && navShell.getBoundingClientRect().top <= -30;
   categoryNav.classList.toggle("is-compact", shouldCompact);
   scrollTicking = false;
@@ -845,7 +897,7 @@ if (softwareRail) {
     return Math.ceil(balancedWidth);
   };
   const sizeSoftwareLabels = () => {
-    if (!window.matchMedia("(min-width: 1000px)").matches) return;
+    if (!window.matchMedia("(min-width: 961px)").matches) return;
     if (document.fonts && document.fonts.status !== "loaded") return;
     const items = [...softwareRail.querySelectorAll('.software-set:not([aria-hidden="true"]) .software-item')];
     items.forEach((item) => {
@@ -859,7 +911,7 @@ if (softwareRail) {
   };
   const softwareItems = [...softwareRail.querySelectorAll('.software-set:not([aria-hidden="true"]) .software-item')];
   const adjustSoftwareGaps = (item, open) => {
-    if (!window.matchMedia("(min-width: 1000px)").matches) return;
+    if (!window.matchMedia("(min-width: 961px)").matches) return;
     item.style.removeProperty("margin-right");
     item.style.removeProperty("margin-left");
     if (!open || !softwareRail.classList.contains("is-labels-ready")) return;
@@ -936,3 +988,64 @@ if (window.portfolioContacts?.whatsapp) {
 
 renderContent();
 syncCompactNavigation();
+
+const heroTitle = document.querySelector(".hero h1");
+const heroRole = document.querySelector(".hero-role");
+const heroSpecialty = document.querySelector(".hero-specialty");
+const heroBio = document.querySelector(".hero-bio");
+let heroTypographyFrame = 0;
+
+function fitHeroTypography() {
+  const heroLabels = [heroTitle, heroRole, heroSpecialty];
+  if (!heroTitle || !heroRole || !heroSpecialty || !heroBio) return;
+
+  cancelAnimationFrame(heroTypographyFrame);
+  heroTypographyFrame = requestAnimationFrame(() => {
+    const titleEndPadding = Number.parseFloat(getComputedStyle(heroTitle).paddingInlineEnd) || 0;
+    const targetWidth = Math.max(0, heroBio.getBoundingClientRect().width - titleEndPadding);
+    if (!targetWidth) return;
+
+    heroLabels.forEach((label) => {
+      label.style.removeProperty("font-size");
+      label.style.whiteSpace = "nowrap";
+    });
+
+    const getTextMetrics = (element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const measuredWidth = range.getBoundingClientRect().width;
+      const baseFontSize = Number.parseFloat(getComputedStyle(element).fontSize);
+      range.detach?.();
+      return { measuredWidth, baseFontSize };
+    };
+
+    const title = getTextMetrics(heroTitle);
+    const role = getTextMetrics(heroRole);
+    const specialty = getTextMetrics(heroSpecialty);
+    if ([title, role, specialty].some(({ measuredWidth, baseFontSize }) => !measuredWidth || !baseFontSize)) return;
+
+    const titleSize = title.baseFontSize * (targetWidth / title.measuredWidth);
+    if (window.innerWidth <= 600) {
+      const referenceWidth = targetWidth + (600 - window.innerWidth);
+      const roleSizeAtReference = role.baseFontSize * (referenceWidth * 0.66 / role.measuredWidth);
+      const specialtySizeAtReference = specialty.baseFontSize * (referenceWidth * 0.33 / specialty.measuredWidth);
+      const widestFixedLabel = Math.max(referenceWidth * 0.66, referenceWidth * 0.33);
+      const sharedScale = Math.min(1, targetWidth / widestFixedLabel);
+
+      heroTitle.style.fontSize = `${titleSize}px`;
+      heroRole.style.fontSize = `${roleSizeAtReference * sharedScale}px`;
+      heroSpecialty.style.fontSize = `${specialtySizeAtReference * sharedScale}px`;
+      return;
+    }
+
+    heroTitle.style.fontSize = `${titleSize}px`;
+    heroRole.style.fontSize = `${role.baseFontSize * (targetWidth * 0.66 / role.measuredWidth)}px`;
+    heroSpecialty.style.fontSize = `${specialty.baseFontSize * (targetWidth * 0.33 / specialty.measuredWidth)}px`;
+  });
+}
+
+window.addEventListener("resize", fitHeroTypography, { passive: true });
+if ("ResizeObserver" in window && heroBio) new ResizeObserver(fitHeroTypography).observe(heroBio);
+if (heroTitle?.parentElement) new MutationObserver(fitHeroTypography).observe(heroTitle.parentElement, { childList: true, characterData: true, subtree: true });
+if (document.fonts?.ready) document.fonts.ready.then(fitHeroTypography);
+else fitHeroTypography();
